@@ -1,17 +1,17 @@
 {
-  "version": "0.5.0",
+  "version": "0.6.0",
   "zip": {
-    "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.5.0/web.zip",
-    "sha256": "3c852b7d23e689e339c45cb1686cfffedb60c275cac93d01b2fe22a00ced605d"
+    "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.6.0/web.zip",
+    "sha256": "c1314e354818ca3ba61a4b4986d7afb2277fa8c7cd5c7e9392115e923b627253"
   },
   "archivos": {
     "index.html": {
-      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.5.0/index.html",
-      "sha256": "7d88485d5292ee80b5a627c2c4005e14a6311d33908aefee1319fd6b6fc3fae6"
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.6.0/index.html",
+      "sha256": "fffbf89491c66c0d1e8ad6931c150d8276a79969e0fc236354a1c891a1f3f1f5"
     },
     "app.js": {
-      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.5.0/app.js",
-      "sha256": "5fb2a53d88f851bccc4e8a43fd8c835a402fe415ef10c2af5f3583993d3419ba"
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.6.0/app.js",
+      "sha256": "1a9beb5d09a560c9a360882e15c49e7ba540211bb431e558bd543f803bbe9969"
     }
   }
 }
