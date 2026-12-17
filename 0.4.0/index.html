@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Blurpp</title>
+<style>
+:root{color-scheme:light dark;--a:#2457c5;--l:#8884}
+body{font:16px system-ui,sans-serif;margin:0 auto;max-width:640px;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+h1{font-size:1.3rem}h2{font-size:1.05rem;margin-top:24px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--l)}
+nav button{flex:1;background:none;color:inherit;border:0;border-bottom:3px solid transparent;border-radius:0;margin:0}
+nav button[aria-selected=true]{border-color:var(--a);font-weight:600}
+label{display:block;margin:10px 0}
+input,select,textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;margin-top:4px;border:1px solid var(--l);border-radius:6px}
+button{font:inherit;padding:10px 14px;margin:4px 8px 4px 0;border:1px solid var(--a);border-radius:6px;background:var(--a);color:#fff}
+button.sec{background:none;color:inherit;border-color:var(--l)}
+details{border:1px solid var(--l);border-radius:6px;padding:10px;margin:8px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;border:1px solid var(--l);border-radius:6px;padding:10px}a{color:inherit}.estado{white-space:pre-line}.mal{color:#d33}.nota{opacity:.7;font-size:.9rem}
+</style></head><body>
+<h1>Blurpp</h1>
+<nav>
+<button data-ver="hoy" aria-selected="true">Hoy</button>
+<button data-ver="asig" aria-selected="false">Asignaturas</button>
+<button data-ver="drive" aria-selected="false">Drive</button>
+<button data-ver="cuentas" aria-selected="false">Cuentas</button>
+</nav>
+<main>
+<section id="hoy">
+<h2>Tareas que vencen hoy</h2>
+<button id="revisar">Revisar Moodle ahora</button><button id="proximas" class="sec">Ver próximos 30 días</button>
+<p id="estadoHoy" class="estado"></p><div id="tareas"></div>
+<p class="nota">Por ahora la comprobación diaria automática, usar los documentos de Drive, la sincronización y las notificaciones todavía no están hechas.</p>
+</section>
+<section id="asig" hidden>
+<h2>Asignaturas</h2>
+<p id="vacio">Se importan al conectar Moodle en Cuentas.</p>
+<div id="lista"></div>
+</section>
+<section id="drive" hidden>
+<h2>Google Drive</h2>
+<p>Se hace una vez, mejor desde el ordenador:</p>
+<ol>
+<li>Pulsa <b>Copiar código</b>.</li>
+<li>Abre script.google.com &gt; <b>Nuevo proyecto</b>, borra lo que haya, pega y guarda.</li>
+<li><b>Implementar &gt; Nueva implementación</b> &gt; tipo <b>Aplicación web</b>. Ejecutar como: <b>yo</b>. Acceso: <b>Cualquier usuario</b>.</li>
+<li>Autoriza tu cuenta. Si avisa de app no verificada: <b>Configuración avanzada &gt; Ir al proyecto</b>.</li>
+<li>Copia la dirección que acaba en <b>/exec</b>, pégala aquí y pulsa Conectar.</li>
+</ol>
+<button id="copiarGuion">Copiar código</button>
+<label>Dirección del script<input id="driveUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec"></label>
+<button id="conectarDrive">Conectar / actualizar carpetas</button><button id="desconectarDrive" class="sec">Desconectar</button>
+<p id="estadoDrive" class="estado"></p>
+<p class="nota">No compartas el código ni la dirección: juntos permiten ver los nombres de tus carpetas.</p>
+</section>
+<section id="cuentas" hidden>
+<h2>Moodle</h2>
+<label>Dirección<input id="url" type="url" placeholder="https://..."></label>
+<label>Usuario<input id="usuario" autocomplete="off"></label>
+<label>Contraseña (se guarda cifrada)<input id="clave" type="password"></label>
+<details><summary>Entro con Google o Microsoft</summary><label>Token del servicio móvil<input id="token" type="password"></label></details>
+<button id="conectar">Conectar</button><button id="desconectar" class="sec">Desconectar</button>
+<p id="estadoMoodle" class="estado"></p>
+<h2>Inteligencias artificiales</h2>
+<p class="nota">Claude → Gemini → OpenCode hacen los trabajos, en ese orden. ChatGPT (o OpenCode) escribe las instrucciones. Cada clave se paga o se limita según su proveedor.</p>
+<div id="proveedores"></div>
+<details><summary>NetPilot: Cisco Packet Tracer</summary>
+<p>No ofrece clave de API. La app te prepara las instrucciones y tú las pegas en NetPilot.</p>
+<a href="https://www.netpilot.io/" target="_blank">Abrir NetPilot</a></details>
+</section>
+<p id="version" class="nota"></p>
+</main>
+<script src="app.js"></script>
+</body></html>
