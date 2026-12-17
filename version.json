@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "zip": {
+    "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.2.0/web.zip",
+    "sha256": "c27dbba8169a328d16a95c722a17c48974108efdc7c6778e20c3fc0cdd14bc7d"
+  },
+  "archivos": {
+    "index.html": {
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.2.0/index.html",
+      "sha256": "d6f95226ccc404fbb8c7be8e3445fd5e3dcf3f13a25dc1dadd0d48fcbbc0fffb"
+    },
+    "app.js": {
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.2.0/app.js",
+      "sha256": "dc0cf2e7ce5bf1dbe47b965eb895b4259d551620e4ef3af493d3ac19842bd769"
+    }
+  }
+}

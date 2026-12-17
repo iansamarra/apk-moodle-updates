@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Asistente académico</title>
+<style>
+:root{color-scheme:light dark;--a:#2457c5;--l:#8884}
+body{font:16px system-ui,sans-serif;margin:0 auto;max-width:640px;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+h1{font-size:1.3rem}h2{font-size:1.05rem;margin-top:24px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--l)}
+nav button{flex:1;background:none;color:inherit;border:0;border-bottom:3px solid transparent;border-radius:0;margin:0}
+nav button[aria-selected=true]{border-color:var(--a);font-weight:600}
+label{display:block;margin:10px 0}
+input,select,textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;margin-top:4px;border:1px solid var(--l);border-radius:6px}
+button{font:inherit;padding:10px 14px;margin:4px 8px 4px 0;border:1px solid var(--a);border-radius:6px;background:var(--a);color:#fff}
+button.sec{background:none;color:inherit;border-color:var(--l)}
+details{border:1px solid var(--l);border-radius:6px;padding:10px;margin:8px 0}
+.estado{white-space:pre-line}.mal{color:#d33}.nota{opacity:.7;font-size:.9rem}
+</style></head><body>
+<h1>Asistente académico</h1>
+<nav>
+<button data-ver="hoy" aria-selected="true">Hoy</button>
+<button data-ver="asig" aria-selected="false">Asignaturas</button>
+<button data-ver="cuentas" aria-selected="false">Cuentas</button>
+</nav>
+<main>
+<section id="hoy">
+<h2>Tareas que vencen hoy</h2>
+<button id="revisar">Revisar Moodle ahora</button>
+<p id="estadoHoy" class="estado"></p><ul id="tareas"></ul>
+<p class="nota">Por ahora la comprobación diaria automática, Drive, la preparación de trabajos, la sincronización y las notificaciones todavía no están hechas.</p>
+</section>
+<section id="asig" hidden>
+<h2>Asignaturas</h2>
+<p id="vacio">Se importan al conectar Moodle en Cuentas.</p>
+<div id="lista"></div>
+</section>
+<section id="cuentas" hidden>
+<h2>Moodle</h2>
+<label>Dirección<input id="url" type="url" placeholder="https://..."></label>
+<label>Usuario<input id="usuario" autocomplete="off"></label>
+<label>Contraseña (se guarda cifrada)<input id="clave" type="password"></label>
+<details><summary>Entro con Google o Microsoft</summary><label>Token del servicio móvil<input id="token" type="password"></label></details>
+<button id="conectar">Conectar</button><button id="desconectar" class="sec">Desconectar</button>
+<p id="estadoMoodle" class="estado"></p>
+<h2>Claude</h2>
+<label>Clave de API<input id="apikey" type="password" autocomplete="off"></label>
+<label>Modelo<select id="modelo"></select></label>
+<button id="guardarClaude">Probar y guardar</button><button id="borrarClaude" class="sec">Borrar clave</button>
+<p id="estadoClaude" class="estado"></p>
+<p class="nota">La API se paga por uso, aparte del chat de Claude.</p>
+</section>
+<p id="version" class="nota"></p>
+</main>
+<script src="app.js"></script>
+</body></html>
