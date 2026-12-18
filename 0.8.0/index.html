@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<title>Blurpp</title>
+<style>
+:root{color-scheme:light dark;--a:#2457c5;--l:#8884}
+body{font:16px system-ui,sans-serif;margin:0 auto;max-width:640px;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+h1{font-size:1.3rem}h2{font-size:1.05rem;margin-top:24px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--l)}
+nav button{flex:1;background:none;color:inherit;border:0;border-bottom:3px solid transparent;border-radius:0;margin:0}
+nav button[aria-selected=true]{border-color:var(--a);font-weight:600}
+label{display:block;margin:10px 0}
+input,select,textarea{display:block;box-sizing:border-box;width:100%;font:inherit;padding:8px;margin-top:4px;border:1px solid var(--l);border-radius:6px}
+button{font:inherit;padding:10px 14px;margin:4px 8px 4px 0;border:1px solid var(--a);border-radius:6px;background:var(--a);color:#fff}
+button.sec{background:none;color:inherit;border-color:var(--l)}
+details{border:1px solid var(--l);border-radius:6px;padding:10px;margin:8px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;border:1px solid var(--l);border-radius:6px;padding:10px}a{color:inherit}[hidden]{display:none!important}header{display:flex;justify-content:space-between;align-items:center;position:relative}.menuwrap{position:relative}#perfil{border-radius:50%;width:44px;height:44px;padding:0;margin:0;font-size:1.3rem}#menu{position:absolute;right:0;top:50px;z-index:5;min-width:220px;background:Canvas;color:CanvasText;border:1px solid var(--l);border-radius:10px;padding:8px;box-shadow:0 4px 16px #0004}#menu button{display:block;width:100%;text-align:left;margin:2px 0}label.fila{display:flex;gap:8px;align-items:center}label.fila input{width:auto;margin:0}.estado{white-space:pre-line}.mal{color:#d33}.nota{opacity:.7;font-size:.9rem}
+</style></head><body>
+<section id="acceso" hidden>
+<h1>Blurpp</h1>
+<h2>Iniciar sesión</h2>
+<label>Correo<input id="entrarCorreo" type="email" autocomplete="email"></label>
+<label>Contraseña<input id="entrarClave" type="password" autocomplete="current-password"></label>
+<button id="entrar">Entrar</button>
+<details><summary>Crear una cuenta</summary>
+<label>Nombre de usuario<input id="regNombre" autocomplete="nickname"></label>
+<label>Correo<input id="regCorreo" type="email" autocomplete="email"></label>
+<label>Contraseña (mínimo 8 caracteres)<input id="regClave" type="password" autocomplete="new-password"></label>
+<label>Repite la contraseña<input id="regRepetida" type="password" autocomplete="new-password"></label>
+<button id="registrar">Crear cuenta</button></details>
+<p id="estadoAcceso" class="estado"></p>
+</section>
+<div id="app" hidden>
+<header>
+<h1>Blurpp</h1>
+<div class="menuwrap"><button id="perfil" class="sec" aria-label="Menú del perfil" aria-expanded="false">👤</button>
+<div id="menu" hidden>
+<p id="quienMenu" class="nota"></p>
+<button data-ver="asig" class="sec">📚 Asignaturas</button>
+<button data-ver="drive" class="sec">📁 Drive</button>
+<button data-ver="cuentas" class="sec">🔑 Cuentas</button>
+<button data-ver="ajustes" class="sec">⚙️ Configuración</button>
+</div></div>
+</header>
+<main>
+<section id="hoy" data-ver="hoy">
+<h2>Vencen hoy</h2>
+<div id="tareasHoy"></div>
+<h2>Vencen esta semana</h2>
+<p class="nota" id="rangoSemana"></p>
+<div id="tareasSemana"></div>
+<p id="estadoHoy" class="estado nota"></p>
+</section>
+<section id="ajustes" hidden>
+<p><a href="#" data-volver>← Hoy</a></p>
+<h2>Configuración</h2>
+<label>Tema<select id="tema"><option value="auto">Según el sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option></select></label>
+<label class="fila"><input type="checkbox" id="aviso6h"> Avisarme 6 horas antes de que venza una tarea</label>
+<label class="fila"><input type="checkbox" id="resolverAuto"> Preparar solas las tareas nuevas y guardarlas en su carpeta de Drive</label>
+<p class="nota">Blurpp busca tareas cada 15 minutos mientras la app está abierta o en segundo plano. Si el sistema la cierra, busca al volver a abrirla.</p>
+</section>
+<section id="asig" hidden>
+<p><a href="#" data-volver>← Hoy</a></p>
+<h2>Asignaturas</h2>
+<p id="vacio">Se importan al conectar Moodle en Cuentas.</p>
+<div id="lista"></div>
+</section>
+<section id="drive" hidden>
+<p><a href="#" data-volver>← Hoy</a></p>
+<h2>Google Drive</h2>
+<p>Elige tu cuenta en la página de Google. Blurpp pide ver los nombres de tus carpetas y crear documentos nuevos con los trabajos preparados. No abre ni modifica tus archivos existentes, y nunca ve tu contraseña.</p>
+<div id="escritorioGoogle" hidden>
+<label>ID de cliente (app de escritorio)<input id="googleId" autocomplete="off"></label>
+<label>Secreto de cliente<input id="googleSecreto" type="password" autocomplete="off"></label>
+<p class="nota">Solo la primera vez.</p>
+</div>
+<button id="conectarDrive">Iniciar sesión con Google</button><button id="desconectarDrive" class="sec">Desconectar</button>
+<p id="estadoDrive" class="estado"></p>
+</section>
+<section id="cuentas" hidden>
+<p><a href="#" data-volver>← Hoy</a></p>
+<p>Sesión: <b id="quien"></b> <button id="salir" class="sec">Cerrar sesión</button><span id="estadoSalir"></span></p>
+<p id="estadoSincro" class="estado"></p>
+<button id="sincronizar" class="sec">Sincronizar ahora</button>
+<h2>Moodle</h2>
+<label>Dirección<input id="url" type="url" placeholder="https://..."></label>
+<label>Usuario<input id="usuario" autocomplete="off"></label>
+<label>Contraseña (se guarda cifrada)<input id="clave" type="password"></label>
+<details><summary>Entro con Google o Microsoft</summary><label>Token del servicio móvil<input id="token" type="password"></label></details>
+<button id="conectar">Conectar</button><button id="desconectar" class="sec">Desconectar</button>
+<p id="estadoMoodle" class="estado"></p>
+<h2>Inteligencias artificiales</h2>
+<p class="nota">Claude → Gemini → OpenCode hacen los trabajos, en ese orden. ChatGPT (o OpenCode) escribe las instrucciones. Cada clave se paga o se limita según su proveedor.</p>
+<div id="proveedores"></div>
+<details><summary>NetPilot: Cisco Packet Tracer</summary>
+<p>No ofrece clave de API. La app te prepara las instrucciones y tú las pegas en NetPilot.</p>
+<a href="https://www.netpilot.io/" target="_blank">Abrir NetPilot</a></details>
+</section>
+</main>
+</div>
+<p id="version" class="nota"></p>
+<button id="buscar" class="sec">Buscar actualización</button>
+<script src="app.js"></script>
+</body></html>
