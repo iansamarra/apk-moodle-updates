@@ -1,0 +1,25 @@
+[Reading 21 lines from start (total: 21 lines, 0 remaining)]
+
+{
+  "zip": {
+    "sha256": "a2f7f854cf5298982cd64928142b197f2cf8cd596eeea7d89540aec57beb40e8",
+    "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.4/web.zip"
+  },
+  "archivos": {
+    "qwen-bridge.js": {
+      "sha256": "57c77065d41bd120d5193b082bf4432ee45205b8c4f8753591e46403cceff9ba",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.4/qwen-bridge.js"
+    },
+    "app.js": {
+      "sha256": "3c0a9ba12a9b938ea87bcc3ee644dcaf8dc3d0b5adccc8c01b2053a0a3ccc9ba",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.4/app.js"
+    },
+    "index.html": {
+      "sha256": "9aa743beee009fa7b1ad95766e5208c6e05baafd92cf4cceef28ff1f94cd18cf",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.4/index.html"
+    }
+  },
+  "version": "0.9.4"
+}
+
+[executed on device: ian (b41b84c8-bdf4-419e-ae06-7562d313d633)]
