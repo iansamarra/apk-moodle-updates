@@ -1,21 +1,29 @@
 {
-  "version": "0.9.6",
   "zip": {
-    "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.6/web.zip",
-    "sha256": "27ec7969b240cc377d8665129f017f812461c0343d94a5bb7be9ef068defa79b"
+    "sha256": "547119d16281dbc880d518e160e9245d4fb857776751857ca118da6da780453e",
+    "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.7/web.zip"
   },
   "archivos": {
-    "index.html": {
-      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.6/index.html",
-      "sha256": "e517c1b0f56d6894a429a2fe252203a8b7d4c9c4201024a0f5a0acbd2985732f"
-    },
     "app.js": {
-      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.6/app.js",
-      "sha256": "dcfa82822505f85ca6af06be27d1e9a228d4fa9aeba005dff1342bc566d28654"
+      "sha256": "6f8861a679741ba3f4d73570af49b21f47d806e85f80e4374413e9490b78d56c",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.7/app.js"
+    },
+    "index.html": {
+      "sha256": "a90ef8d8dc0831f228cf872acb43afbc3593c2f4694ce3bfa6c636435954e8f4",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.7/index.html"
     },
     "qwen-bridge.js": {
-      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.6/qwen-bridge.js",
-      "sha256": "b1d169f99fc734553e3c1733e3eabe14bc84d6a663c768baca61725cf93a0ba2"
+      "sha256": "b1d169f99fc734553e3c1733e3eabe14bc84d6a663c768baca61725cf93a0ba2",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.7/qwen-bridge.js"
+    },
+    "moodle-auto-submit.js": {
+      "sha256": "f48177f49620cb767738b5966b52cf67638ea0edf7c4082d215b6d2d1c832716",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.7/moodle-auto-submit.js"
+    },
+    "drive-moodle-io.js": {
+      "sha256": "3442e358352fb54fb111e832c6912657235f96a6fd2c4c230b51545cfb97238d",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.7/drive-moodle-io.js"
     }
-  }
+  },
+  "version": "0.9.7"
 }
