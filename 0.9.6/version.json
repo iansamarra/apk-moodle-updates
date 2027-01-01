@@ -1,0 +1,21 @@
+{
+  "zip": {
+    "sha256": "27ec7969b240cc377d8665129f017f812461c0343d94a5bb7be9ef068defa79b",
+    "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.6/web.zip"
+  },
+  "archivos": {
+    "qwen-bridge.js": {
+      "sha256": "b1d169f99fc734553e3c1733e3eabe14bc84d6a663c768baca61725cf93a0ba2",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.6/qwen-bridge.js"
+    },
+    "app.js": {
+      "sha256": "dcfa82822505f85ca6af06be27d1e9a228d4fa9aeba005dff1342bc566d28654",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.6/app.js"
+    },
+    "index.html": {
+      "sha256": "e517c1b0f56d6894a429a2fe252203a8b7d4c9c4201024a0f5a0acbd2985732f",
+      "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.9.6/index.html"
+    }
+  },
+  "version": "0.9.6"
+}
