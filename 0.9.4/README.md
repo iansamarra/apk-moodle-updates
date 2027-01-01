@@ -15,7 +15,8 @@ Actualización web generada a partir del bundle 0.9.1 original. No modifica ni r
 
 ## Requisitos
 - QWEN-AGENT API en el PC.
-- HTTPS privado mediante Tailscale Serve; no admite HTTP remoto.
+- HTTPS privado mediante Tailscale Serve; o USB con `adb reverse tcp:8765 tcp:8765` usando exclusivamente `http://127.0.0.1:8765`.
+- La API del PC continúa ligada a `127.0.0.1`; el modo USB no abre el firewall ni expone el servicio a la LAN.
 - Token de conexión generado en el PC.
 - Sesiones gratuitas abiertas de Claude Desktop y Firefox (ChatGPT/Gemini).
 
