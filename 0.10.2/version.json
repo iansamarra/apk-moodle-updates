@@ -1,0 +1,29 @@
+{
+    "zip":  {
+                "sha256":  "c56ccc3a40ac794070b4a655833527899b0f168442eb90b16c133bc9f73b7340",
+                "url":  "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.2/web.zip"
+            },
+    "archivos":  {
+                     "qwen-bridge.js":  {
+                                            "sha256":  "ae91515711db6673fa37841614373038986d73fcc3f29158d8aa735ce139394e",
+                                            "url":  "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.2/qwen-bridge.js"
+                                        },
+                     "app.js":  {
+                                    "sha256":  "801c017cf2fb0ff4f8674429b724b3c27b3a7d9e557132071740cd8a74d01243",
+                                    "url":  "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.2/app.js"
+                                },
+                     "index.html":  {
+                                        "sha256":  "8479225ab2e35e0cc4f3a2a8be158b6e31a0404388246a703bb7c01066bac52d",
+                                        "url":  "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.2/index.html"
+                                    },
+                     "drive-moodle-io.js":  {
+                                                "sha256":  "3442e358352fb54fb111e832c6912657235f96a6fd2c4c230b51545cfb97238d",
+                                                "url":  "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.2/drive-moodle-io.js"
+                                            },
+                     "moodle-auto-submit.js":  {
+                                                   "sha256":  "692c4586089d52a3c920cdf5dc86ec156862c925663d231eeef8e5b22a8be650",
+                                                   "url":  "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.2/moodle-auto-submit.js"
+                                               }
+                 },
+    "version":  "0.10.2"
+}
