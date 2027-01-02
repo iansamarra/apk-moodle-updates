@@ -1,11 +1,11 @@
 {
   "zip": {
-    "sha256": "3370bc955468b48ac2ffea97e06779f3704ae49cc0ca99eb1b8126ded83ffeaa",
+    "sha256": "9f7606ab9f7ba6035b84460d166826f5fdcf2f60a8082a7671e0c7574a3badf4",
     "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.0/web.zip"
   },
   "archivos": {
     "app.js": {
-      "sha256": "4365614ff449acd2a7746422616ba9d23d4ad4f23bb34e371e5638f086c21e18",
+      "sha256": "ad04f75dd604c5f8f4c69a45026db78e333d192ed47ca0c7185dbdd8a983139f",
       "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.0/app.js"
     },
     "index.html": {
@@ -17,7 +17,7 @@
       "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.0/qwen-bridge.js"
     },
     "moodle-auto-submit.js": {
-      "sha256": "f48177f49620cb767738b5966b52cf67638ea0edf7c4082d215b6d2d1c832716",
+      "sha256": "692c4586089d52a3c920cdf5dc86ec156862c925663d231eeef8e5b22a8be650",
       "url": "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.0/moodle-auto-submit.js"
     },
     "drive-moodle-io.js": {
