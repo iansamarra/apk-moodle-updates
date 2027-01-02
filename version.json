@@ -1,6 +1,6 @@
 {
     "zip":  {
-                "sha256":  "c56ccc3a40ac794070b4a655833527899b0f168442eb90b16c133bc9f73b7340",
+                "sha256":  "200ff94b8e64245b88fb7716c28d698fa118204753311b5f01dd48249f81e80d",
                 "url":  "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.2/web.zip"
             },
     "archivos":  {
@@ -9,7 +9,7 @@
                                             "url":  "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.2/qwen-bridge.js"
                                         },
                      "app.js":  {
-                                    "sha256":  "801c017cf2fb0ff4f8674429b724b3c27b3a7d9e557132071740cd8a74d01243",
+                                    "sha256":  "80635a5442480dad0317e2b29df797b93952c4e261725137de2156556d37cbb4",
                                     "url":  "https://raw.githubusercontent.com/iansamarra/apk-moodle-updates/main/0.10.2/app.js"
                                 },
                      "index.html":  {
