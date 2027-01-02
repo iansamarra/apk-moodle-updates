@@ -8,11 +8,41 @@ function submissionStatus(payload) {
   return String(submission.status || '').toLowerCase();
 }
 
+function isEnabledFlag(value) {
+  return value === true || Number(value) === 1;
+}
+
 function hasFileSubmission(assignment) {
-  if (assignment?.nosubmissions) return false;
+  if (isEnabledFlag(assignment?.nosubmissions)) return false;
   return Array.isArray(assignment?.configs) && assignment.configs.some(config =>
     config?.subtype === 'assignsubmission' && config?.plugin === 'file'
   );
+}
+
+function submissionFiles(payload) {
+  const attempt = payload?.lastattempt || payload || {};
+  const submission = attempt.teamsubmission || attempt.submission || {};
+  if (!Array.isArray(submission.plugins)) return null;
+  const files = [];
+  for (const plugin of submission.plugins) {
+    if (plugin?.type !== 'file' && !String(plugin?.name || '').toLowerCase().includes('file')) continue;
+    if (!Array.isArray(plugin.fileareas)) continue;
+    for (const area of plugin.fileareas) if (Array.isArray(area.files)) files.push(...area.files);
+  }
+  return files;
+}
+
+function hasExistingSubmissionFiles(payload) {
+  const files = submissionFiles(payload);
+  return files === null ? null : files.length > 0;
+}
+
+function matchesUploadedFile(files, filename, expectedSize) {
+  if (!Array.isArray(files)) return false;
+  const match = files.find(file => file?.filename === filename);
+  if (!match) return false;
+  if (match.filesize !== undefined && match.filesize !== null && Number(match.filesize) !== expectedSize) return false;
+  return true;
 }
 
 function warningsOrThrow(result, stage) {
@@ -47,7 +77,7 @@ function createMoodleAutoSubmitter({
     if (current < dueMs - leadTimeMs) return { status: 'not_due' };
     if (current >= dueMs) return { status: 'past_due' };
     if (!driveFileId || typeof driveFileId !== 'string') return { status: 'drive_file_missing' };
-    if (assignment.teamsubmission) return { status: 'team_submission_manual_review' };
+    if (isEnabledFlag(assignment.teamsubmission)) return { status: 'team_submission_manual_review' };
     if (assignment.requiresubmissionstatement === true || Number(assignment.requiresubmissionstatement) === 1) {
       return { status: 'manual_acceptance_required' };
     }
@@ -61,7 +91,16 @@ function createMoodleAutoSubmitter({
     inFlight.add(key);
     try {
       const before = await moodleRequest('mod_assign_get_submission_status', { assignid: assignmentId });
-      if (submissionStatus(before) === 'submitted') return { status: 'already_submitted' };
+      const beforeStatus = submissionStatus(before);
+      if (beforeStatus === 'submitted') return { status: 'already_submitted' };
+      if (beforeStatus !== 'new' && beforeStatus !== 'draft') {
+        return { status: 'submission_state_manual_review', submissionStatus: beforeStatus || 'unknown' };
+      }
+      if (beforeStatus === 'draft') {
+        const existingFiles = hasExistingSubmissionFiles(before);
+        if (existingFiles === null) return { status: 'draft_state_unknown_manual_review' };
+        if (existingFiles) return { status: 'existing_draft_manual_review' };
+      }
 
       const exported = await exportLatestDriveFile(driveFileId, {
         mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
@@ -70,6 +109,7 @@ function createMoodleAutoSubmitter({
         throw new Error('drive_export_empty');
       }
       const filename = String(exported.filename || 'Blurpp-entrega.docx');
+      const expectedSize = exported.bytes.byteLength;
       if (!/^[a-zA-Z0-9][a-zA-Z0-9._ ()-]{0,179}$/.test(filename) || !filename.toLowerCase().endsWith('.docx')) {
         throw new Error('drive_export_filename_invalid');
       }
@@ -85,6 +125,9 @@ function createMoodleAutoSubmitter({
       warningsOrThrow(saved, 'save_submission');
 
       const afterSave = await moodleRequest('mod_assign_get_submission_status', { assignid: assignmentId });
+      const draftFiles = submissionFiles(afterSave);
+      if (draftFiles === null) throw new Error('moodle_saved_files_unverified');
+      if (!matchesUploadedFile(draftFiles, filename, expectedSize)) throw new Error('moodle_saved_file_missing_or_size_mismatch');
       if (submissionStatus(afterSave) !== 'submitted') {
         const submitted = await moodleRequest('mod_assign_submit_for_grading', {
           assignmentid: assignmentId,
@@ -95,6 +138,10 @@ function createMoodleAutoSubmitter({
 
       const verified = await moodleRequest('mod_assign_get_submission_status', { assignid: assignmentId });
       if (submissionStatus(verified) !== 'submitted') throw new Error('moodle_submission_not_verified');
+      const finalFiles = submissionFiles(verified);
+      if (!matchesUploadedFile(finalFiles, filename, expectedSize)) {
+        throw new Error('moodle_submitted_file_not_verified');
+      }
       return {
         status: 'submitted',
         assignmentId,
@@ -110,6 +157,6 @@ function createMoodleAutoSubmitter({
   return Object.freeze({ submitIfDue });
 }
 
-const autoSubmitApi = { FIVE_HOURS_MS, createMoodleAutoSubmitter, hasFileSubmission, submissionStatus };
+const autoSubmitApi = { FIVE_HOURS_MS, createMoodleAutoSubmitter, hasExistingSubmissionFiles, hasFileSubmission, isEnabledFlag, matchesUploadedFile, submissionFiles, submissionStatus };
 if (typeof module !== 'undefined' && module.exports) module.exports = autoSubmitApi;
 if (typeof window !== 'undefined') window.BlurppMoodleAutoSubmit = autoSubmitApi;
